@@ -20,7 +20,10 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
   * Ability to map a message area to a ActivityPub 'group'
   * Read and reply in message base
   * Similar to EchoMail
+  * Bridged message areas, such as FTN (non-Mastodon node) <-> Local (Mastodon) <-> Fediverse
 
+## Questions
+* [ ] Should we create a more generalized ActivityPub support/module/classes that Mastodon then extends?
 
 ## References
 * [ActivityPub](https://www.w3.org/TR/activitypub/)
