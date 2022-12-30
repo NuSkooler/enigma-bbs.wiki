@@ -1,10 +1,10 @@
-## Overview
+# Overview
 Discussion and design of ActivityPub / Mastodon with ENiGMA½.
 
-### GitHub Issues
+# GitHub Issues
 * [ActivityPub / Mastodon #459](https://github.com/NuSkooler/enigma-bbs/issues/459)
 
-## Desired Integrations
+# Desired Integrations
 * Act as both a server and a client
   * On behalf of users
   * As the BBS itself (bot)
@@ -22,14 +22,14 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
   * Similar to EchoMail
   * Bridged message areas, such as FTN (non-Mastodon node) <-> Local (Mastodon) <-> Fediverse
 
-## Questions
+# Questions
 * [ ] Should we create a more generalized ActivityPub support/module/classes that Mastodon then extends?
 
-## References
+# References
 * [ActivityPub](https://www.w3.org/TR/activitypub/)
 * https://blog.joinmastodon.org/2018/06/how-to-implement-a-basic-activitypub-server/
 
-### Implementations
+## Implementations
 * https://github.com/jakelazaroff/dumbo
 * https://macwright.com/2022/12/09/activitypub.html
 * https://github.com/jwilk/zygolophodon
