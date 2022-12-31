@@ -44,17 +44,17 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
 # Approach for web components
 * Build our own (maybe using https://github.com/jakelazaroff/dumbo as a guide)
   * Advantages
-    # No rework required, extending what we already have
-    # Can build it up a little at a time
+    1. No rework required, extending what we already have
+    2. Can build it up a little at a time
   * Disadvantages
-    # We are totally on the hook for interoperability
-    # Maybe more work overall when some of it has already been done for us
+    1. We are totally on the hook for interoperability
+    2. Maybe more work overall when some of it has already been done for us
 * Use existing activitypub-express module - https://github.com/immers-space/activitypub-express
   * Advantages
-    # Very complete
-    # Popular
-    # Interchangeable storage (that we would have to swap out)
-    # Active (last update Nov 11)
+    1. Very complete
+    2. Popular
+    3. Interchangeable storage (that we would have to swap out)
+    4. Active (last update Nov 11)
   * Disadvantages
-    # The completeness might lead to additional time to understand the full codebase
-    # Although storage is interchangeable, it is centered around ActivityPub, decent amount of work there to interface
+    1. The completeness might lead to additional time to understand the full codebase
+    2. Although storage is interchangeable, it is centered around ActivityPub, decent amount of work there to interface
