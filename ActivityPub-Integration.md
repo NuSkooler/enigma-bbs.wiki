@@ -22,6 +22,10 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
   * Similar to EchoMail
   * Bridged message areas, such as FTN (non-Mastodon node) <-> Local (Mastodon) <-> Fediverse
 
+# Mastodon
+First class [Mastodon ](https://joinmastodon.org/)support
+* [Spec](https://docs.joinmastodon.org/spec/activitypub/)
+
 # Misc
   * Add additional info/debug/warn/error logging to web.js to help track down issues and to (long term) help identify abuse by logging IP, maybe correlation id, etc etc.
   * Looks like Mastodon is adding some Group functionality that might make my suggested workaround for message areas unnecessary (depends on timing, I see anything about when it will be released though it does look like it is funded work): https://github.com/mastodon/mastodon/pull/19059
@@ -29,6 +33,25 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
 # Questions
 * [ ] Should we create a more generalized ActivityPub support/module/classes that Mastodon then extends?
 * [ ] Is the web part of this big enough that we should look into using something like express.js and a module like activitypub-express instead of rolling our own implementation
+
+# Design
+```
+core/
+  servers/
+    content/
+      web.js
+      web_handlers/
+        webfinger.js
+        mastodon.js
+```
+
+* `webfinger.js`
+  * Handles standard WebFinger requests via `acct:`
+  * Handles standard profile request associated with WebFinger
+  * Includes additional `rel` and aliases if an ActivityPub system is also enabled, such as Mastodon
+    * It would be nice if these could be 'injected' by `mastdon.js`
+* `mastodon.js`
+  * An ActivityPub implementation with [Mastodon extensions](https://docs.joinmastodon.org/spec/activitypub/)
 
 # References
 * [ActivityPub](https://www.w3.org/TR/activitypub/)
