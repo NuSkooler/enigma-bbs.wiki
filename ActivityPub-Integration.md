@@ -44,7 +44,8 @@ First class [Mastodon ](https://joinmastodon.org/)support
 
 # Questions
 * [ ] Should we create a more generalized ActivityPub support/module/classes that Mastodon then extends?
-* [ ] Is the web part of this big enough that we should look into using something like express.js and a module like activitypub-express instead of rolling our own implementation
+* [ ] How are we going to deal with profile pictures and banners? Have users upload them to the BBS? Add URLs on account creation? Both?
+* [ - ] Is the web part of this big enough that we should look into using something like express.js and a module like activitypub-express instead of rolling our own implementation - ANSWER: not at this time, we are going to try to create our own first
 
 # Design
 ```
