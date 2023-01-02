@@ -30,6 +30,10 @@ First class [Mastodon ](https://joinmastodon.org/)support
   * Add additional info/debug/warn/error logging to web.js to help track down issues and to (long term) help identify abuse by logging IP, maybe correlation id, etc etc.
   * Looks like Mastodon is adding some Group functionality that might make my suggested workaround for message areas unnecessary (depends on timing, I see anything about when it will be released though it does look like it is funded work): https://github.com/mastodon/mastodon/pull/19059
 
+# Security
+* In order to interoperate with Mastodon, we need to implement HTTP Signatures. More info at: https://docs.joinmastodon.org/spec/security/
+* With increased usage of HTTP with ActivityPub/Mastodon support, we should look at additional security testing as well. See: https://owasp.org/www-community/Free_for_Open_Source_Application_Security_Tools for some tools that are free for Open Source projects.
+
 # Questions
 * [ ] Should we create a more generalized ActivityPub support/module/classes that Mastodon then extends?
 * [ ] Is the web part of this big enough that we should look into using something like express.js and a module like activitypub-express instead of rolling our own implementation
