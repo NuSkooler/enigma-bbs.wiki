@@ -32,6 +32,9 @@ First class [Mastodon ](https://joinmastodon.org/)support
 
 # Security
 * In order to interoperate with Mastodon, we need to implement HTTP Signatures. More info at: https://docs.joinmastodon.org/spec/security/
+  * Implementation in [activitypub-express](https://github.com/immers-space/activitypub-express/blob/master/net/security.js)
+  * Based on [node-http-signature](https://github.com/TritonDataCenter/node-http-signature) - probably a good idea for us to use as well
+  * Private / Public keypairs are generated with the Node.JS [crypto](https://nodejs.org/api/crypto.html) library.
 * With increased usage of HTTP with ActivityPub/Mastodon support, we should look at additional security testing as well. See: https://owasp.org/www-community/Free_for_Open_Source_Application_Security_Tools for some tools that are free for Open Source projects.
 
 # Questions
