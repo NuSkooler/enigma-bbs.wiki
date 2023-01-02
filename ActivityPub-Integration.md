@@ -35,7 +35,12 @@ First class [Mastodon ](https://joinmastodon.org/)support
   * Implementation in [activitypub-express](https://github.com/immers-space/activitypub-express/blob/master/net/security.js)
   * Based on [node-http-signature](https://github.com/TritonDataCenter/node-http-signature) - probably a good idea for us to use as well
   * Private / Public keypairs are generated with the Node.JS [crypto](https://nodejs.org/api/crypto.html) library.
-* With increased usage of HTTP with ActivityPub/Mastodon support, we should look at additional security testing as well. See: https://owasp.org/www-community/Free_for_Open_Source_Application_Security_Tools for some tools that are free for Open Source projects.
+  * Notes on approach:
+    1. Need to create a new public / private keypair and store in the db on account creation (or one-time during migration)
+    2. As subscribe requests occur or lookups to other servers, the Actor object needs to be stored into the database
+    3. On outbound requests from the the BBS that involve an actor, the private key is used to sign the requests
+    4. On incoming requests that involve a remote actor, the public key stored for the actor is used to verify the signature
+* With increased usage of HTTP with ActivityPub/Mastodon support, we should look at additional security testing as well. See: [Free for Open-Source App Security Tools](https://owasp.org/www-community/Free_for_Open_Source_Application_Security_Tools) for some tools that are free for Open Source projects.
 
 # Questions
 * [ ] Should we create a more generalized ActivityPub support/module/classes that Mastodon then extends?
