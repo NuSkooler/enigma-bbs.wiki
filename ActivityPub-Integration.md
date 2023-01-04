@@ -21,6 +21,8 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
   * Read and reply in message base
   * Similar to EchoMail
   * Bridged message areas, such as FTN (non-Mastodon node) <-> Local (Mastodon) <-> Fediverse
+* Users
+  * Users should be aware of any Mastodon bridged message networks or any time their messages land on Mastodon in general
 
 # Mastodon
 First class [Mastodon ](https://joinmastodon.org/)support
@@ -45,7 +47,10 @@ First class [Mastodon ](https://joinmastodon.org/)support
 # Questions
 * [ ] Should we create a more generalized ActivityPub support/module/classes that Mastodon then extends?
 * [ ] How are we going to deal with profile pictures and banners? Have users upload them to the BBS? Add URLs on account creation? Both?
-* [ - ] Is the web part of this big enough that we should look into using something like express.js and a module like activitypub-express instead of rolling our own implementation - ANSWER: not at this time, we are going to try to create our own first
+* [x] Is the web part of this big enough that we should look into using something like express.js and a module like activitypub-express instead of rolling our own implementation - ANSWER: not at this time, we are going to try to create our own first
+* [ ] How to allow users to choose to use real vs username for Mastodon specific browse/follow/reply/etc.
+  * Note: Message areas have the ability to control this currently
+
 
 # Design
 ```
