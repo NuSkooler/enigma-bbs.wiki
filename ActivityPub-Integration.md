@@ -16,6 +16,7 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
   * Direct replies also land in user's inbox
   * User can again reply, or directly post to ActivityPub addresses
   * Similar to NetMail (more direct)
+  * [ ] Q: A reply in a mapped area may land in both the inbox and said area?
 * Message Areas
   * Ability to map a message area to a ActivityPub 'group'
   * Read and reply in message base
