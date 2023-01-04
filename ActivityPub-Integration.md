@@ -15,7 +15,7 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
 * Inbox
   * Direct replies also land in user's inbox
   * User can again reply, or directly post to ActivityPub addresses
-  * Similar to EchoMail
+  * Similar to NetMail (more direct)
 * Message Areas
   * Ability to map a message area to a ActivityPub 'group'
   * Read and reply in message base
