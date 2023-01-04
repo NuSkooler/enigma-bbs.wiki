@@ -50,6 +50,7 @@ First class [Mastodon ](https://joinmastodon.org/)support
 * [x] Is the web part of this big enough that we should look into using something like express.js and a module like activitypub-express instead of rolling our own implementation - ANSWER: not at this time, we are going to try to create our own first
 * [ ] How to allow users to choose to use real vs username for Mastodon specific browse/follow/reply/etc.
   * Note: Message areas have the ability to control this currently
+* [ ] How to handle follower approval (`manuallyApprovesFollowers` actor property)
 
 
 # Design
