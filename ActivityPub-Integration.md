@@ -52,7 +52,7 @@ First class [Mastodon ](https://joinmastodon.org/)support
 * [ ] How to allow users to choose to use real vs username for Mastodon specific browse/follow/reply/etc.
   * Note: Message areas have the ability to control this currently
 * [ ] How to handle follower approval (`manuallyApprovesFollowers` actor property)
-
+* [ ] Similar to above, allow users to control if they are `discoverable` (actor property)
 
 # Design
 ```
