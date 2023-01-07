@@ -47,14 +47,17 @@ First class [Mastodon ](https://joinmastodon.org/)support
 * With increased usage of HTTP with ActivityPub/Mastodon support, we should look at additional security testing as well. See: [Free for Open-Source App Security Tools](https://owasp.org/www-community/Free_for_Open_Source_Application_Security_Tools) for some tools that are free for Open Source projects.
 
 # Questions
-* [ ] Should we create a more generalized ActivityPub support/module/classes that Mastodon then extends?
+* [x] Should we create a more generalized ActivityPub support/module/classes that Mastodon then extends?
+  * We have been building our own
 * [ ] How are we going to deal with profile pictures and banners? Have users upload them to the BBS? Add URLs on account creation? Both?
   * Two main properties in actor: `image` and `icon` 
 * [x] Is the web part of this big enough that we should look into using something like express.js and a module like activitypub-express instead of rolling our own implementation - ANSWER: not at this time, we are going to try to create our own first
 * [ ] How to allow users to choose to use real vs username for Mastodon specific browse/follow/reply/etc.
   * Note: Message areas have the ability to control this currently
+  * Part of ActivityPub config mod
 * [ ] How to handle follower approval (`manuallyApprovesFollowers` actor property)
-* [ ] Similar to above, allow users to control if they are `discoverable` (actor property)
+  * See other properties to be user controlled also; perhaps with +op defaults
+  * [ ] Similar to above, allow users to control if they are `discoverable` (actor property)
 
 # Design
 ```
@@ -64,7 +67,7 @@ core/
       web.js
       web_handlers/
         webfinger.js
-        mastodon.js
+        activitypub.js
 ```
 
 * `webfinger.js`
@@ -72,8 +75,9 @@ core/
   * Handles standard profile request associated with WebFinger
   * Includes additional `rel` and aliases if an ActivityPub system is also enabled, such as Mastodon
     * It would be nice if these could be 'injected' by `mastdon.js`
-* `mastodon.js`
-  * An ActivityPub implementation with [Mastodon extensions](https://docs.joinmastodon.org/spec/activitypub/)
+    * Perhaps at least only if +op has enabled activitypub
+* `activitypub.js`
+  * An ActivityPub implementation with [Mastodon extensions](https://docs.joinmastodon.org/spec/activitypub/) support
 
 # References
 * [ActivityPub](https://www.w3.org/TR/activitypub/)
