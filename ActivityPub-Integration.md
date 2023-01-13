@@ -26,6 +26,33 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
 * Users
   * Users should be aware of any Mastodon bridged message networks or any time their messages land on Mastodon in general
 
+
+# MVP Laundry List
+* [ ] Research user private key storage; this seems like a major security issue
+  * These certificates are used for server-to-server only, not e.g. message encryption; mostly non-issue: https://github.com/mastodon/mastodon/discussions/18669
+  * [ ] Rename keys to be more ActivityPub explicit; note in code their usage is reserved
+* [ ] We need to delete from `private_mail` at some point, specifically the **sent** messages
+  * What frequency for messages in outbox? How many to keep? When to remove?
+  * `trimExternalPrivateSentMail()` does this for messages with the exported flag, but we may need a diff freq for AP
+  * Note also: Exported is only a single flag, so does not account for e.g. FTN *and* ActivityPub
+* [ ] `maxMessageLength`
+	* Per mapped area configuration
+	* When sending from private mail to a ActivityPub address
+		* Perhaps addition to address info?
+	* Use Mastodon defualt length `500`
+* [ ] Determine how groups are to work
+	* A post to `areaTag` should go to a "group" on Mastodon
+	* Incoming messages map to `areaTag`
+	* `areaTag` mapping ala FTN
+	* `maxMessageLength` optionally configured (overridden from def)
+* [ ] Replies
+	* Incoming: `inReplyTo` -> ID in local Activities / Message meta
+	* Outgoing: `message.replyToMsgId` -> AP ID -> `inReplyto`
+* [ ] Move Web server to it's own log
+	* Same setup - rotation/etc.
+* [ ] Default config with overrides available to +op
+	* [ ] Settings
+
 # Mastodon
 First class [Mastodon ](https://joinmastodon.org/)support
 * [Spec](https://docs.joinmastodon.org/spec/activitypub/)
@@ -78,32 +105,6 @@ core/
     * Perhaps at least only if +op has enabled activitypub
 * `activitypub.js`
   * An ActivityPub implementation with [Mastodon extensions](https://docs.joinmastodon.org/spec/activitypub/) support
-
-# MVP Laundry List
-* [ ] Research user private key storage; this seems like a major security issue
-  * These certificates are used for server-to-server only, not e.g. message encryption; mostly non-issue: https://github.com/mastodon/mastodon/discussions/18669
-  * [ ] Rename keys to be more ActivityPub explicit; note in code their usage is reserved
-* [ ] We need to delete from `private_mail` at some point, specifically the **sent** messages
-  * What frequency for messages in outbox? How many to keep? When to remove?
-  * `trimExternalPrivateSentMail()` does this for messages with the exported flag, but we may need a diff freq for AP
-  * Note also: Exported is only a single flag, so does not account for e.g. FTN *and* ActivityPub
-* [ ] `maxMessageLength`
-	* Per mapped area configuration
-	* When sending from private mail to a ActivityPub address
-		* Perhaps addition to address info?
-	* Use Mastodon defualt length `500`
-* [ ] Determine how groups are to work
-	* A post to `areaTag` should go to a "group" on Mastodon
-	* Incoming messages map to `areaTag`
-	* `areaTag` mapping ala FTN
-	* `maxMessageLength` optionally configured (overridden from def)
-* [ ] Replies
-	* Incoming: `inReplyTo` -> ID in local Activities / Message meta
-	* Outgoing: `message.replyToMsgId` -> AP ID -> `inReplyto`
-* [ ] Move Web server to it's own log
-	* Same setup - rotation/etc.
-* [ ] Default config with overrides available to +op
-	* [ ] Settings
 
 # References
 * [ActivityPub](https://www.w3.org/TR/activitypub/)
