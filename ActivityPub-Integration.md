@@ -28,7 +28,7 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
 
 
 # MVP Laundry List
-* [ ] Research user private key storage; this seems like a major security issue
+* [x] Research user private key storage; this seems like a major security issue
   * These certificates are used for server-to-server only, not e.g. message encryption; mostly non-issue: https://github.com/mastodon/mastodon/discussions/18669
   * [ ] Rename keys to be more ActivityPub explicit; note in code their usage is reserved
 * [ ] We need to delete from `private_mail` at some point, specifically the **sent** messages
@@ -52,6 +52,10 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
 	* Same setup - rotation/etc.
 * [ ] Default config with overrides available to +op
 	* [ ] Settings
+* [ ] Determine exactly how "private" (user-to-user only) are to work
+* [ ] Implement followers
+  * [ ] Track who is following each account
+  * [ ] On export, export to all followers if not a direct message
 
 # Mastodon
 First class [Mastodon ](https://joinmastodon.org/)support
