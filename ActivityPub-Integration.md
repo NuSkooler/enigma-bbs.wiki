@@ -84,9 +84,9 @@ core/
   * These certificates are used for server-to-server only, not e.g. message encryption; mostly non-issue: https://github.com/mastodon/mastodon/discussions/18669
   * [ ] Rename keys to be more ActivityPub explicit; note in code their usage is reserved
 * [ ] We need to delete from `private_mail` at some point, specifically the **sent** messages
-	* Actually, `trimExternalPrivateSentMail()` does this for messages with the exported flag;
-	* But perhaps regular private mail should have this on a different frequency
-	* Note also: Exported is only a single flag, so does not account for e.g. FTN *and* ActivityPub
+  * What frequency for messages in outbox? How many to keep? When to remove?
+  * `trimExternalPrivateSentMail()` does this for messages with the exported flag, but we may need a diff freq for AP
+  * Note also: Exported is only a single flag, so does not account for e.g. FTN *and* ActivityPub
 * [ ] `maxMessageLength`
 	* Per mapped area configuration
 	* When sending from private mail to a ActivityPub address
