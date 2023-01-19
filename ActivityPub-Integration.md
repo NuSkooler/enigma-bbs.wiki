@@ -1,12 +1,10 @@
 # Overview
-Discussion and design of ActivityPub / Mastodon with ENiGMA½.
-
-# GitHub Issues
-* [ActivityPub / Mastodon #459](https://github.com/NuSkooler/enigma-bbs/issues/459)
+Discussion and design of ActivityPub / Mastodon with ENiGMA½. See also [ActivityPub / Mastodon #459](https://github.com/NuSkooler/enigma-bbs/issues/459).
 
 # Desired Integrations
 * Act as both a server and a client
-  * On behalf of users
+  * On behalf of users (client)
+  * AP server-to-server (Federated)
   * As the BBS itself (bot)
 * Feed views
   * Local
@@ -15,13 +13,13 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
 * Inbox
   * Direct replies also land in user's inbox
   * User can again reply, or directly post to ActivityPub addresses
-  * Similar to NetMail (more direct)
+  * Similar to NetMail (more direct), via @User@host.name syntax
   * See https://github.com/w3c/activitypub/issues/196
 * Message Areas
   * Ability to map a message area to a ActivityPub 'group'
   * Read and reply in message base
   * Similar to EchoMail
-  * Bridged message areas, such as FTN (non-Mastodon node) <-> Local (Mastodon) <-> Fediverse
+  * Bridged/mapped message areas, such as FTN (non-Mastodon node) <-> Local (Mastodon) <-> Fediverse
 * Users
   * Users should be aware of any Mastodon bridged message networks or any time their messages land on Mastodon in general
 
@@ -78,17 +76,6 @@ First class [Mastodon ](https://joinmastodon.org/)support
   * Add additional info/debug/warn/error logging to web.js to help track down issues and to (long term) help identify abuse by logging IP, maybe correlation id, etc etc.
   * Looks like Mastodon is adding some Group functionality that might make my suggested workaround for message areas unnecessary (depends on timing, I see anything about when it will be released though it does look like it is funded work): https://github.com/mastodon/mastodon/pull/19059
 
-# Security
-* In order to interoperate with Mastodon, we need to implement HTTP Signatures. More info at: https://docs.joinmastodon.org/spec/security/
-  * Implementation in [activitypub-express](https://github.com/immers-space/activitypub-express/blob/master/net/security.js)
-  * Based on [node-http-signature](https://github.com/TritonDataCenter/node-http-signature) - probably a good idea for us to use as well
-  * Private / Public keypairs are generated with the Node.JS [crypto](https://nodejs.org/api/crypto.html) library.
-  * Notes on approach:
-    1. Need to create a new public / private keypair and store in the db on account creation (or one-time during migration)
-    2. As subscribe requests occur or lookups to other servers, the Actor object needs to be stored into the database
-    3. On outbound requests from the the BBS that involve an actor, the private key is used to sign the requests
-    4. On incoming requests that involve a remote actor, the public key stored for the actor is used to verify the signature
-* With increased usage of HTTP with ActivityPub/Mastodon support, we should look at additional security testing as well. See: [Free for Open-Source App Security Tools](https://owasp.org/www-community/Free_for_Open_Source_Application_Security_Tools) for some tools that are free for Open Source projects.
 
 # Design
 ## Mapping
@@ -151,6 +138,19 @@ core/
     * Perhaps at least only if +op has enabled activitypub
 * `activitypub.js`
   * An ActivityPub implementation with [Mastodon extensions](https://docs.joinmastodon.org/spec/activitypub/) support
+
+# Security
+* In order to interoperate with Mastodon, we need to implement HTTP Signatures. More info at: https://docs.joinmastodon.org/spec/security/
+  * Implementation in [activitypub-express](https://github.com/immers-space/activitypub-express/blob/master/net/security.js)
+  * Based on [node-http-signature](https://github.com/TritonDataCenter/node-http-signature) - probably a good idea for us to use as well
+  * Private / Public keypairs are generated with the Node.JS [crypto](https://nodejs.org/api/crypto.html) library.
+  * Notes on approach:
+    1. Need to create a new public / private keypair and store in the db on account creation (or one-time during migration)
+    2. As subscribe requests occur or lookups to other servers, the Actor object needs to be stored into the database
+    3. On outbound requests from the the BBS that involve an actor, the private key is used to sign the requests
+    4. On incoming requests that involve a remote actor, the public key stored for the actor is used to verify the signature
+* With increased usage of HTTP with ActivityPub/Mastodon support, we should look at additional security testing as well. See: [Free for Open-Source App Security Tools](https://owasp.org/www-community/Free_for_Open_Source_Application_Security_Tools) for some tools that are free for Open Source projects.
+
 
 # References
 * [ActivityPub](https://www.w3.org/TR/activitypub/)
