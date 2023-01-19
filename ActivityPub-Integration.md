@@ -76,9 +76,11 @@ First class [Mastodon ](https://joinmastodon.org/)support
 # Design
 ## Mapping
 ### Federated (Fediverse Support / Server to Server)
-* `POST` to remote **inbox**
-	* Private user-to-user
-		* Via local mail to/from @user@host
+* `POST` to _remote_ **inbox**
+  * Private user-to-user
+  * Via local mail to/from @user@host
+* `POST` to _local_ **inbox**:
+  * Remote user places items in local user's **inbox**
 * `GET` of local **inbox**
 	* Clients: Fetch new inbox items
 		* Support for alt/non-BBS client interaction
