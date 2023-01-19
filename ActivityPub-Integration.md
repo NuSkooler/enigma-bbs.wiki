@@ -16,7 +16,6 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
   * Direct replies also land in user's inbox
   * User can again reply, or directly post to ActivityPub addresses
   * Similar to NetMail (more direct)
-  * [ ] Q: A reply in a mapped area may land in both the inbox and said area?
   * See https://github.com/w3c/activitypub/issues/196
 * Message Areas
   * Ability to map a message area to a ActivityPub 'group'
@@ -26,6 +25,19 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
 * Users
   * Users should be aware of any Mastodon bridged message networks or any time their messages land on Mastodon in general
 
+# Questions
+* [ ] Q: A reply in a mapped area may land in both the inbox and said area?
+* [x] Should we create a more generalized ActivityPub support/module/classes that Mastodon then extends?
+  * We have been building our own
+* [ ] How are we going to deal with profile pictures and banners? Have users upload them to the BBS? Add URLs on account creation? Both?
+  * Two main properties in actor: `image` and `icon` 
+* [x] Is the web part of this big enough that we should look into using something like express.js and a module like activitypub-express instead of rolling our own implementation - ANSWER: not at this time, we are going to try to create our own first
+* [ ] How to allow users to choose to use real vs username for Mastodon specific browse/follow/reply/etc.
+  * Note: Message areas have the ability to control this currently
+  * Part of ActivityPub config mod
+* [ ] How to handle follower approval (`manuallyApprovesFollowers` actor property)
+  * See other properties to be user controlled also; perhaps with +op defaults
+  * [ ] Similar to above, allow users to control if they are `discoverable` (actor property)
 
 
 # MVP Laundry List
@@ -78,22 +90,9 @@ First class [Mastodon ](https://joinmastodon.org/)support
     4. On incoming requests that involve a remote actor, the public key stored for the actor is used to verify the signature
 * With increased usage of HTTP with ActivityPub/Mastodon support, we should look at additional security testing as well. See: [Free for Open-Source App Security Tools](https://owasp.org/www-community/Free_for_Open_Source_Application_Security_Tools) for some tools that are free for Open Source projects.
 
-# Questions
-* [x] Should we create a more generalized ActivityPub support/module/classes that Mastodon then extends?
-  * We have been building our own
-* [ ] How are we going to deal with profile pictures and banners? Have users upload them to the BBS? Add URLs on account creation? Both?
-  * Two main properties in actor: `image` and `icon` 
-* [x] Is the web part of this big enough that we should look into using something like express.js and a module like activitypub-express instead of rolling our own implementation - ANSWER: not at this time, we are going to try to create our own first
-* [ ] How to allow users to choose to use real vs username for Mastodon specific browse/follow/reply/etc.
-  * Note: Message areas have the ability to control this currently
-  * Part of ActivityPub config mod
-* [ ] How to handle follower approval (`manuallyApprovesFollowers` actor property)
-  * See other properties to be user controlled also; perhaps with +op defaults
-  * [ ] Similar to above, allow users to control if they are `discoverable` (actor property)
-
-## Design
-### Mapping
-#### Federated (Fediverse Support / Server to Server)
+# Design
+## Mapping
+### Federated (Fediverse Support / Server to Server)
 * `POST` to remote **inbox**
 	* Private user-to-user
 		* Via local mail to/from @user@host
@@ -106,7 +105,7 @@ First class [Mastodon ](https://joinmastodon.org/)support
 * `GET` of remote **outbox** to see new messages
 	* Fetching new posts
 
-#### Client to Server (BBS User to Server)
+### Client to Server (BBS User to Server)
 * `POST` to local **outbox**
 	* Stored locally
 	* Public
@@ -119,8 +118,8 @@ First class [Mastodon ](https://joinmastodon.org/)support
 * `GET` of remote **outbox** to see new messages
 	* External clients
 
-### Overview
-#### ActivityPub Objects Hieararchy
+## Overview
+### ActivityPub Objects Hieararchy
 `Object`/
   * `id`
   * `Actor`/
@@ -133,7 +132,7 @@ First class [Mastodon ](https://joinmastodon.org/)support
 	  * inbox, outbox, followers, following, likes, ...
 	  * `static get(...)`
 
-### Source Layout
+## Source Layout
 ```
 core/
   servers/
