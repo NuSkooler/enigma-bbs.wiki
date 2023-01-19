@@ -27,6 +27,7 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½.
   * Users should be aware of any Mastodon bridged message networks or any time their messages land on Mastodon in general
 
 
+
 # MVP Laundry List
 * [x] Research user private key storage; this seems like a major security issue
   * These certificates are used for server-to-server only, not e.g. message encryption; mostly non-issue: https://github.com/mastodon/mastodon/discussions/18669
@@ -90,7 +91,49 @@ First class [Mastodon ](https://joinmastodon.org/)support
   * See other properties to be user controlled also; perhaps with +op defaults
   * [ ] Similar to above, allow users to control if they are `discoverable` (actor property)
 
-# Design
+## Design
+### Mapping
+#### Federated (Fediverse Support / Server to Server)
+* `POST` to remote **inbox**
+	* Private user-to-user
+		* Via local mail to/from @user@host
+* `GET` of local **inbox**
+	* Clients: Fetch new inbox items
+		* Support for alt/non-BBS client interaction
+		* Items `POST`ed from other federated servers
+	* BBS
+		* Reading in private mail inbox
+* `GET` of remote **outbox** to see new messages
+	* Fetching new posts
+
+#### Client to Server (BBS User to Server)
+* `POST` to local **outbox**
+	* Stored locally
+	* Public
+		* In "groups" mapped to local `areaTag`
+		* To local `activityPub` area tag for both Federated and Local views
+		* No `POST` / endpoint actually used within BBS
+	* External Clients
+		* Actual `POST` to **outbox**
+		* Stored locally
+* `GET` of remote **outbox** to see new messages
+	* External clients
+
+### Overview
+#### ActivityPub Objects Hieararchy
+`Object`/
+  * `id`
+  * `Actor`/
+	  * Provides information about an Actor (user's in our case)
+	  * `static fromLocalUser(userId, ...)`
+  * `Activity`/
+	  * Can wrap other _Objects_ -- `static wrapObject(obj)`
+  * `Collection`/
+	  * Fetching and building of various collections
+	  * inbox, outbox, followers, following, likes, ...
+	  * `static get(...)`
+
+### Source Layout
 ```
 core/
   servers/
