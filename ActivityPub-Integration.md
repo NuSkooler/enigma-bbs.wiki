@@ -39,6 +39,7 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½. See also [Activit
 
 
 # MVP Laundry List
+* Looks like Mastodon is adding some Group functionality that might make my suggested workaround for message areas unnecessary (depends on timing, I see anything about when it will be released though it does look like it is funded work): https://github.com/mastodon/mastodon/pull/19059
 * [x] Research user private key storage; this seems like a major security issue
   * These certificates are used for server-to-server only, not e.g. message encryption; mostly non-issue: https://github.com/mastodon/mastodon/discussions/18669
   * [ ] Rename keys to be more ActivityPub explicit; note in code their usage is reserved
@@ -71,11 +72,6 @@ Discussion and design of ActivityPub / Mastodon with ENiGMA½. See also [Activit
 # Mastodon
 First class [Mastodon ](https://joinmastodon.org/)support
 * [Spec](https://docs.joinmastodon.org/spec/activitypub/)
-
-# Misc
-  * Add additional info/debug/warn/error logging to web.js to help track down issues and to (long term) help identify abuse by logging IP, maybe correlation id, etc etc.
-  * Looks like Mastodon is adding some Group functionality that might make my suggested workaround for message areas unnecessary (depends on timing, I see anything about when it will be released though it does look like it is funded work): https://github.com/mastodon/mastodon/pull/19059
-
 
 # Design
 ## Mapping
@@ -150,6 +146,9 @@ core/
     3. On outbound requests from the the BBS that involve an actor, the private key is used to sign the requests
     4. On incoming requests that involve a remote actor, the public key stored for the actor is used to verify the signature
 * With increased usage of HTTP with ActivityPub/Mastodon support, we should look at additional security testing as well. See: [Free for Open-Source App Security Tools](https://owasp.org/www-community/Free_for_Open_Source_Application_Security_Tools) for some tools that are free for Open Source projects.
+
+## Federated Private Key Storage
+These certificates are used for server-to-server only, not e.g. message encryption; mostly non-issue: https://github.com/mastodon/mastodon/discussions/18669
 
 
 # References
