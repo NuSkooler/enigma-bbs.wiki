@@ -76,32 +76,32 @@ First class [Mastodon ](https://joinmastodon.org/)support
 # Design
 ## Mapping
 ### Federated (Fediverse Support / Server to Server)
-* `POST` to _remote_ **inbox**
+* Send `POST` to _remote_ **inbox**
   * Private user-to-user
   * Via local mail to/from @user@host
-* `POST` to _local_ **inbox**:
+* Receive `POST` to _local_ **inbox**:
   * Remote user places items in local user's **inbox**
-* `GET` of local **inbox**
-	* Clients: Fetch new inbox items
-		* Support for alt/non-BBS client interaction
-		* Items `POST`ed from other federated servers
-	* BBS
-		* Reading in private mail inbox
+* Receive `GET` of local **inbox**
+  * Clients: Fetch new inbox items **Not required for initial offering**
+    * Support for alt/non-BBS client interaction
+    * Items `POST`ed from other federated servers
+  * BBS: **no GET request, interaction is within BBS**
+    * Read and respond via private mail box (ala local, NetMail, ...)
 * `GET` of remote **outbox** to see new messages
-	* Fetching new posts
+  * Fetching new posts
 
 ### Client to Server (BBS User to Server)
 * `POST` to local **outbox**
-	* Stored locally
-	* Public
-		* In "groups" mapped to local `areaTag`
-		* To local `activityPub` area tag for both Federated and Local views
-		* No `POST` / endpoint actually used within BBS
-	* External Clients
-		* Actual `POST` to **outbox**
-		* Stored locally
+  * Stored locally
+  * Public
+    * In "groups" mapped to local `areaTag`
+    * To local `activityPub` area tag for both Federated and Local views
+    * No `POST` / endpoint actually used within BBS
+  * External Clients
+    * Actual `POST` to **outbox**
+    * Stored locally
 * `GET` of remote **outbox** to see new messages
-	* External clients
+  * External clients
 
 ## Overview
 ### ActivityPub Objects Hieararchy
